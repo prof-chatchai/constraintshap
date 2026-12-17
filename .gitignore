@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.coverage
+results_run.log
+tables/
+figures/
+.venv/
