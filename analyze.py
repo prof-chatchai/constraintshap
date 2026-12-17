@@ -71,7 +71,7 @@ def f(x, d=2): return f"{x:.{d}f}"
 def ci(t, d=3): return f"{t[0]:.{d}f} [{t[1]:.{d}f}, {t[2]:.{d}f}]"
 rp = json.load(open("results/repro.json"))
 sh = S["surrogate_cv_r2"]; top = list(S["shap_mean_abs"])[:2]
-M = {"nRuns": S["n_runs"], "nSize": len(sz), "nSens": len(sen), "certRate": f(100 * S["certified_all"], 1), "effErr": f"{S['max_eff_err']:.1e}",
+M = {"nRuns": S["n_runs"], "nSize": len(sz), "nSens": len(sen), "certRate": f(100 * S["certified_all"], 1), "effErr": (lambda m, e: f"${m}\\times10^{{{int(e)}}}$")(*f"{S['max_eff_err']:.1e}".split("e")),
      "mcSolves": f(S["mc_solves_mean"], 1), "exSolves": S["exact_solves"], "tauMC": f(S["mean_tau_mc"]), "tauLOO": f(S["mean_tau_loo"]),
      "tauDiff": f(S["tau_diff"][0], 3), "tauDiffLo": f(S["tau_diff"][1], 3), "tauDiffHi": f(S["tau_diff"][2], 3), "tauZero": f(100 * S["tau_diff_zero_frac"], 0),
      "surrR": f(sh), "surrTopA": top[0].replace("_", r"\_"), "surrTopB": top[1].replace("_", r"\_"),
