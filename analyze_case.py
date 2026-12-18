@@ -2,7 +2,7 @@
 import json, os, sys
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
-from hwx.stats import kendall_w
+from constraintshap.stats import kendall_w
 G = ["CAP", "SKILL", "BAL", "OVERLAP", "CONT", "HEAVY"]
 SRC = {"CAP": "shift hours (measured)", "SKILL": "skills (synthetic)", "BAL": "rule, 1.15 factor",
        "OVERLAP": "start times (measured)", "CONT": "client pairs (measured)", "HEAVY": "rule, $\\ge$1.5\\,h"}

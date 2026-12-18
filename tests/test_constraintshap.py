@@ -1,13 +1,13 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np, pytest
-from hwx.registry import Parameter, ParameterRegistry, DelphiItem, DelphiParameterMapper, Provenance
-from hwx.instance import InstanceGenerator
-from hwx.model import AssignmentModel, GROUPS
-from hwx.explain import _Value, ExactShapleyExplainer, MonteCarloShapleyExplainer, LeaveOneOutExplainer
-from hwx.stats import bootstrap_ci, kendall_w, tau, spearman_ci
-from hwx.sensitivity import range_sensitivity
-from hwx.pipeline import run_one, digest
+from constraintshap.registry import Parameter, ParameterRegistry, DelphiItem, DelphiParameterMapper, Provenance
+from constraintshap.instance import InstanceGenerator
+from constraintshap.model import AssignmentModel, GROUPS
+from constraintshap.explain import _Value, ExactShapleyExplainer, MonteCarloShapleyExplainer, LeaveOneOutExplainer
+from constraintshap.stats import bootstrap_ci, kendall_w, tau, spearman_ci
+from constraintshap.sensitivity import range_sensitivity
+from constraintshap.pipeline import run_one, digest
 
 
 def test_parameter_bounds_enforced():

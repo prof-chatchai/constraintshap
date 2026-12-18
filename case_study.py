@@ -1,13 +1,13 @@
-"""Case study: hwx on instances built from the Strathclyde home-care record (Polnik 2018, ODC-By).
+"""Case study: constraintshap on instances built from the Strathclyde home-care record (Polnik 2018, ODC-By).
 Measured: visit start times and durations, client-to-client travel times. Synthetic: skills, carer base
 locations, Delphi items. Usage: python case_study.py [DATA_DIR] [OUT_DIR]"""
 import hashlib, json, os, sys
 import numpy as np, pandas as pd
-from hwx.instance import Instance
-from hwx.registry import DelphiItem, DelphiParameterMapper, ParameterRegistry, Provenance
-from hwx.model import AssignmentModel, GROUPS
-from hwx.explain import _Value, ExactShapleyExplainer, MonteCarloShapleyExplainer, LeaveOneOutExplainer
-from hwx.stats import tau
+from constraintshap.instance import Instance
+from constraintshap.registry import DelphiItem, DelphiParameterMapper, ParameterRegistry, Provenance
+from constraintshap.model import AssignmentModel, GROUPS
+from constraintshap.explain import _Value, ExactShapleyExplainer, MonteCarloShapleyExplainer, LeaveOneOutExplainer
+from constraintshap.stats import tau
 
 DATA = sys.argv[1] if len(sys.argv) > 1 else "D:/AVS/Research/Collab/OptiCare"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "results"

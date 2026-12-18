@@ -5,8 +5,8 @@ from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.model_selection import cross_val_predict, KFold
 from sklearn.metrics import r2_score
 import shap
-from hwx.stats import bootstrap_ci, kendall_w, spearman_ci
-from hwx.model import GROUPS
+from constraintshap.stats import bootstrap_ci, kendall_w, spearman_ci
+from constraintshap.model import GROUPS
 
 df = pd.read_csv("results/benchmark.csv")
 sz = pd.read_csv("results/sizes.csv")
@@ -58,12 +58,12 @@ gb.fit(X, y)
 sv = shap.TreeExplainer(gb).shap_values(X)
 S["shap_mean_abs"] = {c: float(v) for c, v in sorted(zip(X.columns, np.abs(sv).mean(0)), key=lambda t: -t[1])}
 cc = {}
-for f in pathlib.Path("hwx").glob("*.py"):
+for f in pathlib.Path("constraintshap").glob("*.py"):
     for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
         if isinstance(n, ast.FunctionDef):
             cc[f"{f.stem}.{n.name}"] = 1 + sum(isinstance(m, (ast.If, ast.For, ast.While, ast.ExceptHandler, ast.BoolOp, ast.IfExp, ast.comprehension)) for m in ast.walk(n))
 S["mccabe_max"] = max(cc.items(), key=lambda t: t[1]); S["mccabe_mean"] = float(np.mean(list(cc.values()))); S["n_functions"] = len(cc)
-S["loc"] = sum(len([l for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]) for f in pathlib.Path("hwx").glob("*.py"))
+S["loc"] = sum(len([l for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]) for f in pathlib.Path("constraintshap").glob("*.py"))
 json.dump(S, open("results/summary.json", "w"), indent=1, default=float)
 
 # ---- LaTeX macros and tables ----
@@ -80,29 +80,29 @@ M = {"nRuns": S["n_runs"], "nSize": len(sz), "nSens": len(sen), "certRate": f(10
 for k, v in W.items(): M["kw" + k.capitalize()] = f(v)
 for c, nm in (("t_build", "Build"), ("peak_mb", "Mem"), ("t_explain", "Expl")):
     vals = [rho[pf][c][0] for pf in rho]; M["rho" + nm + "Min"], M["rho" + nm + "Max"] = f(min(vals)), f(max(vals))
-with open("tables/macros.tex", "w", encoding="utf-8") as fh:
+with open("../tables/macros.tex", "w", encoding="utf-8") as fh:
     for k, v in M.items(): fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
-with open("tables/tab_scaling.tex", "w", encoding="utf-8") as fh:
+with open("../tables/tab_scaling.tex", "w", encoding="utf-8") as fh:
     fh.write("\\begin{tabular}{rrcccc}\n\\toprule\n$P$ & $n$ & Generate (s) & Assemble (s) & Explain (s) & Peak mem. (MiB)\\\\\n\\midrule\n")
     for r in rows:
         fh.write(f"{r['n_params']} & {r['n']} & {ci(r['t_gen'])} & {ci(r['t_build'])} & {ci(r['t_explain'],2)} & {ci(r['peak_mb'],2)}\\\\\n")
     fh.write("\\bottomrule\n\\end{tabular}\n")
-with open("tables/tab_rho.tex", "w", encoding="utf-8") as fh:
+with open("../tables/tab_rho.tex", "w", encoding="utf-8") as fh:
     fh.write("\\begin{tabular}{lccc}\n\\toprule\nProfile & $\\rho$(assemble, $P$) & $\\rho$(memory, $P$) & $\\rho$(explain, $P$)\\\\\n\\midrule\n")
     for pf, v in rho.items():
         fh.write(f"{pf} & {ci(v['t_build'],2)} & {ci(v['peak_mb'],2)} & {ci(v['t_explain'],2)}\\\\\n")
     fh.write("\\bottomrule\n\\end{tabular}\n")
-with open("tables/tab_shapley.tex", "w", encoding="utf-8") as fh:
+with open("../tables/tab_shapley.tex", "w", encoding="utf-8") as fh:
     fh.write("\\begin{tabular}{lrr}\n\\toprule\nConstraint group & Mean Shapley (cost units) & Share (\\%)\\\\\n\\midrule\n")
     tot = sum(S["mean_phi"].values())
     for g, v in S["mean_phi"].items(): fh.write(f"{g} & {v:.2f} & {100*v/tot:.1f}\\\\\n")
     fh.write("\\bottomrule\n\\end{tabular}\n")
-with open("tables/tab_sizes.tex", "w", encoding="utf-8") as fh:
+with open("../tables/tab_sizes.tex", "w", encoding="utf-8") as fh:
     fh.write("\\begin{tabular}{rrrrcc}\n\\toprule\n$V$ & $N$ & $n$ & Overlap pairs & Explain (s) & MC error\\\\\n\\midrule\n")
     for r in szr:
         fh.write(f"{r['V']} & {r['N']} & {r['n']} & {r['overlap']:.0f} & {ci(r['t_explain'],1)} & {ci(r['mc_err'],2)}\\\\\n")
     fh.write("\\bottomrule\n\\end{tabular}\n")
-with open("tables/tab_sens.tex", "w", encoding="utf-8") as fh:
+with open("../tables/tab_sens.tex", "w", encoding="utf-8") as fh:
     fh.write("\\begin{tabular}{rrcccc}\n\\toprule\n$P$ & $n$ & Mean range width & Mean $\\tau$ vs nominal & Min $\\tau$ & Max rel.\\ cost change\\\\\n\\midrule\n")
     for r in srr:
         fh.write(f"{r['P']} & {r['n']} & {r['width']:.3f} & {ci(r['tau_mean'],2)} & {r['tau_min']:.2f} & {ci(r['rel'],3)}\\\\\n")

@@ -4,8 +4,8 @@
 import itertools, json, os
 from multiprocessing import Pool
 import pandas as pd
-from hwx.pipeline import run_one, digest
-from hwx.sensitivity import range_sensitivity
+from constraintshap.pipeline import run_one, digest
+from constraintshap.sensitivity import range_sensitivity
 
 PARAMS, PROFILES, SEEDS = (10, 100, 1000, 4000), ("dense", "sparse", "mixed"), range(30)
 SIZES = ((24, 6), (48, 12), (72, 18))

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "hwx: an object-oriented workflow for explainable optimisation and biostatistics in health-workforce research"
+title: "ConstraintShap: an object-oriented workflow for explainable optimisation and biostatistics in health-workforce research"
 version: 0.1.0
 license: MIT
 authors:

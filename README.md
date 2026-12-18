@@ -1,4 +1,4 @@
-# hwx: explainable optimisation and biostatistics workflow for health-workforce research
+# ConstraintShap: explainable optimisation and biostatistics workflow for health-workforce research
 
 An object-oriented Python workflow that links a parameter registry (with provenance labels), a mixed-integer
 assignment model solved by HiGHS (via SciPy), constraint-group Shapley attribution, and bootstrap / rank-agreement
@@ -11,13 +11,13 @@ statistics. It accompanies a manuscript in preparation.
 ## What it does
 | Module | Role |
 |---|---|
-| `hwx/registry.py` | `Parameter`, `ParameterRegistry`, six provenance labels, `DelphiItem` -> `DelphiParameterMapper` |
-| `hwx/instance.py` | seeded `InstanceGenerator`, three synthetic profiles |
-| `hwx/model.py` | `AssignmentModel`: MILP with six switchable constraint groups, certificate flag |
-| `hwx/explain.py` | exact Shapley, Monte Carlo Shapley, leave-one-out (Strategy pattern) |
-| `hwx/sensitivity.py` | re-draw weights within their Delphi ranges and re-explain |
-| `hwx/stats.py` | bootstrap CI, tie-corrected Kendall's W, Kendall's tau, Spearman with bootstrap CI |
-| `hwx/pipeline.py` | `run_one`: generate -> solve -> explain -> record, with a timing-free output digest |
+| `constraintshap/registry.py` | `Parameter`, `ParameterRegistry`, six provenance labels, `DelphiItem` -> `DelphiParameterMapper` |
+| `constraintshap/instance.py` | seeded `InstanceGenerator`, three synthetic profiles |
+| `constraintshap/model.py` | `AssignmentModel`: MILP with six switchable constraint groups, certificate flag |
+| `constraintshap/explain.py` | exact Shapley, Monte Carlo Shapley, leave-one-out (Strategy pattern) |
+| `constraintshap/sensitivity.py` | re-draw weights within their Delphi ranges and re-explain |
+| `constraintshap/stats.py` | bootstrap CI, tie-corrected Kendall's W, Kendall's tau, Spearman with bootstrap CI |
+| `constraintshap/pipeline.py` | `run_one`: generate -> solve -> explain -> record, with a timing-free output digest |
 
 Delphi mapping: value = (median - 1) / 8, range = value +/- IQR / 16 clipped to [0, 1]; consensus when IQR <= 1.
 
@@ -25,7 +25,7 @@ Delphi mapping: value = (median - 1) / 8, range = value +/- IQR / 16 clipped to 
 ```bash
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m coverage run --source=hwx -m pytest -q tests && python -m coverage report
+python -m coverage run --source=constraintshap -m pytest -q tests && python -m coverage report
 ```
 
 ## Reproduce the reported results

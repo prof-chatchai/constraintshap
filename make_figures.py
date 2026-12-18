@@ -2,7 +2,7 @@
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from hwx.model import GROUPS
+from constraintshap.model import GROUPS
 plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
 df = pd.read_csv("results/benchmark.csv")
 P = sorted(df.n_params.unique()); mk = {"dense": "o", "sparse": "s", "mixed": "^"}; ls = {"dense": "-", "sparse": "--", "mixed": ":"}
@@ -14,19 +14,19 @@ for col, a, lab in (("t_gen", ax[0], "Generate + registry fill (s)"), ("t_explai
         a.errorbar(P, g.median(), yerr=[g.median() - g.quantile(.025), g.quantile(.975) - g.median()], marker=mk[pf], ls=ls[pf], color="k", ms=4, capsize=2, lw=1, label=pf)
     a.set_xscale("log"); a.set_xlabel("Delphi-derived parameters"); a.set_ylabel(lab)
 ax[0].legend(frameon=False, fontsize=7)
-fig.tight_layout(); fig.savefig("figures/fig_scaling.pdf"); plt.close(fig)
+fig.tight_layout(); fig.savefig("../figures/fig_scaling.pdf"); plt.close(fig)
 
 m = df[df.n_params == 4000]
 fig, ax = plt.subplots(figsize=(3.4, 2.4))
 data = [m[f"phi_{g}"].values for g in GROUPS]
 ax.boxplot(data, tick_labels=GROUPS, showfliers=False, medianprops=dict(color="k"))
 ax.set_ylabel("Shapley attribution (cost units)"); ax.tick_params(axis="x", rotation=40)
-fig.tight_layout(); fig.savefig("figures/fig_shapley.pdf"); plt.close(fig)
+fig.tight_layout(); fig.savefig("../figures/fig_shapley.pdf"); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(3.4, 2.4))
 for pf in mk:
     g = df[df.profile == pf].groupby("n_params")["mc_err"]
     ax.errorbar(P, g.median(), yerr=[g.median() - g.quantile(.025), g.quantile(.975) - g.median()], marker=mk[pf], ls=ls[pf], color="k", ms=4, capsize=2, lw=1, label=pf)
 ax.set_xscale("log"); ax.set_xlabel("Delphi-derived parameters"); ax.set_ylabel("Monte Carlo L1 error / total cost"); ax.legend(frameon=False, fontsize=7)
-fig.tight_layout(); fig.savefig("figures/fig_mcerror.pdf"); plt.close(fig)
+fig.tight_layout(); fig.savefig("../figures/fig_mcerror.pdf"); plt.close(fig)
 print("ok")
