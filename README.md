@@ -34,6 +34,14 @@ python run_benchmark.py     # grid (360 runs), size sweep, Delphi-range sensitiv
 python analyze.py           # summaries, LaTeX tables, surrogate; writes results/summary.json
 python case_study.py [DATA_DIR]   # case study on the public Strathclyde home-care record (Polnik 2018, ODC-By); files are not included, digests are checked
 python analyze_case.py      # summary table and macros for the case study
+
+Input files for the case study (Polnik 2018, DOI 10.15129/2d4885e1-bc24-414b-83ce-a846fb5c9689, ODC-By). Download them from the dataset page and place them in one folder; `case_study.py` stops if a digest differs.
+
+| File | SHA-256 |
+|---|---|
+| carers.csv | `4659baba638115652615adf063434108051c53b1b1b73af030e9f75b42dd3614` |
+| visits.csv | `f560dbde0f332b9d4f254cecda4456278bab32c6859403982532edfa5030825a` |
+| distance.csv | `66aad7f3bde607db67aa4c2bfce93802a0537dbecf76a3fd8472b7326360e1fd` |
 python make_figures.py      # vector PDFs in figures/
 ```
 `results/` contains the outputs of the run reported in the manuscript (timings depend on the machine and on
