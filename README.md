@@ -32,6 +32,8 @@ python -m coverage run --source=hwx -m pytest -q tests && python -m coverage rep
 ```bash
 python run_benchmark.py     # grid (360 runs), size sweep, Delphi-range sensitivity, reproducibility re-run
 python analyze.py           # summaries, LaTeX tables, surrogate; writes results/summary.json
+python case_study.py [DATA_DIR]   # case study on the public Strathclyde home-care record (Polnik 2018, ODC-By); files are not included, digests are checked
+python analyze_case.py      # summary table and macros for the case study
 python make_figures.py      # vector PDFs in figures/
 ```
 `results/` contains the outputs of the run reported in the manuscript (timings depend on the machine and on

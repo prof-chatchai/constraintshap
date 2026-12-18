@@ -1,0 +1,82 @@
+"""Case study: hwx on instances built from the Strathclyde home-care record (Polnik 2018, ODC-By).
+Measured: visit start times and durations, client-to-client travel times. Synthetic: skills, carer base
+locations, Delphi items. Usage: python case_study.py [DATA_DIR] [OUT_DIR]"""
+import hashlib, json, os, sys
+import numpy as np, pandas as pd
+from hwx.instance import Instance
+from hwx.registry import DelphiItem, DelphiParameterMapper, ParameterRegistry, Provenance
+from hwx.model import AssignmentModel, GROUPS
+from hwx.explain import _Value, ExactShapleyExplainer, MonteCarloShapleyExplainer, LeaveOneOutExplainer
+from hwx.stats import tau
+
+DATA = sys.argv[1] if len(sys.argv) > 1 else "D:/AVS/Research/Collab/OptiCare"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "results"
+HASH = {"carers.csv": "4659baba638115652615adf063434108051c53b1b1b73af030e9f75b42dd3614",
+        "visits.csv": "f560dbde0f332b9d4f254cecda4456278bab32c6859403982532edfa5030825a",
+        "distance.csv": "66aad7f3bde607db67aa4c2bfce93802a0537dbecf76a3fd8472b7326360e1fd"}
+WINDOW = (7, 14)                      # hours of day
+DAYS = ["2017-10-%02d" % d for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13)]
+V, N, P = 24, 6, 100
+
+
+def build(day, seed, vis, car, dist):
+    rng = np.random.default_rng(seed)
+    t = pd.to_datetime(vis.Date + " " + vis.Time)
+    h0 = pd.Timestamp(day) + pd.Timedelta(hours=WINDOW[0]); h1 = pd.Timestamp(day) + pd.Timedelta(hours=WINDOW[1])
+    w = vis[(t >= h0) & (t < h1) & (vis.CarerCount == 1) & vis.UserId.isin(dist.index)].copy()
+    w["start"] = (pd.to_datetime(w.Date + " " + w.Time) - h0).dt.total_seconds() / 3600
+    w = w.sort_values("start")
+    by = [g for _, g in w.groupby("UserId") if len(g) >= 2]
+    order = rng.permutation(len(by))[: V // 2]
+    pairs = [by[i].iloc[:2] for i in order]
+    sel = pd.concat(pairs)                                   # rows 2p, 2p+1 are one client's two visits
+    cs = car[car.Date == day].copy()
+    cs["a"] = pd.to_datetime(cs.Begin).clip(lower=h0); cs["b"] = pd.to_datetime(cs.End).clip(upper=h1)
+    cs["hrs"] = ((cs.b - cs.a).dt.total_seconds() / 3600).clip(lower=0)
+    cs = cs[cs.hrs > 0]
+    cs = cs.iloc[rng.permutation(len(cs))[:N]]
+    users = sel.UserId.to_numpy()
+    bases = rng.choice(dist.index.to_numpy(), N)             # SYNTHETIC carer base locations
+    travel = dist.loc[bases, users].to_numpy().T / 3600.0    # MEASURED times (s -> h), V x N
+    dur = sel.Duration.to_numpy() / 3600.0
+    starts = sel.start.to_numpy()
+    overlap = [(i, j) for i in range(V) for j in range(i + 1, V)
+               if starts[i] < starts[j] + dur[j] and starts[j] < starts[i] + dur[i]]
+    skill = np.sort(rng.choice([1, 2, 3], size=N, p=[.3, .4, .3])); skill[-1] = 3
+    req = rng.choice([1, 2, 3], size=V, p=[.5, .3, .2])
+    med = np.clip(np.round(rng.normal(6.5, 1.5, P) * 2) / 2, 1, 9)
+    iqr = np.clip(np.round(rng.gamma(2.0, 0.6, P) * 2) / 2, 0, 4)
+    reg = DelphiParameterMapper(Provenance.SYNTHETIC, "synthetic Likert items, seeded").fill(
+        ParameterRegistry(), [DelphiItem(f"D{i:04d}", float(m), float(q)) for i, (m, q) in enumerate(zip(med, iqr))])
+    inst = Instance("real", seed, V, N, dur, req, skill, cs.hrs.to_numpy(), np.full(N, int(np.ceil(1.15 * V / N))),
+                    travel, overlap, dur >= 1.5, rng.integers(0, P, size=(V, N, 3)), reg)
+    return inst
+
+
+def main():
+    for f, h in HASH.items():
+        assert hashlib.sha256(open(os.path.join(DATA, f), "rb").read()).hexdigest() == h, f"hash mismatch {f}"
+    vis = pd.read_csv(os.path.join(DATA, "visits.csv")); car = pd.read_csv(os.path.join(DATA, "carers.csv"))
+    dist = pd.read_csv(os.path.join(DATA, "distance.csv")).set_index("UserId")
+    dist.columns = dist.columns.astype(int)
+    rows = []
+    for k, day in enumerate(DAYS):
+        for rep in range(2):
+            seed = 1000 * k + rep
+            inst = build(day, seed, vis, car, dist)
+            m = AssignmentModel(inst)
+            v = _Value(m); ex = ExactShapleyExplainer().explain(v); tot = v(set(GROUPS))
+            lo = LeaveOneOutExplainer().explain(v)
+            mv = _Value(m); mc = MonteCarloShapleyExplainer(10, seed).explain(mv)
+            e = np.array([ex[g] for g in GROUPS]); a = np.array([mc[g] for g in GROUPS]); b = np.array([lo[g] for g in GROUPS])
+            rows.append(dict(day=day, rep=rep, seed=seed, n_overlap=len(inst.overlap), tightness=float(inst.dur.sum() / inst.cap.sum()),
+                             total=float(tot), eff_err=float(abs(e.sum() - tot) / max(abs(tot), 1e-9)), certified=bool(v.all_certified),
+                             exact_solves=v.n_solves, mc_solves=mv.n_solves, tau_mc=tau(e, a), tau_loo=tau(e, b),
+                             **{f"phi_{g}": float(x) for g, x in zip(GROUPS, e)}))
+            print(day, rep, round(tot, 2), rows[-1]["certified"], flush=True)
+    os.makedirs(OUT, exist_ok=True)
+    pd.DataFrame(rows).to_csv(os.path.join(OUT, "case_study.csv"), index=False)
+
+
+if __name__ == "__main__":
+    main()
