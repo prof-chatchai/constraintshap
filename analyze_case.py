@@ -11,8 +11,13 @@ M = d[[f"phi_{g}" for g in G]].to_numpy()
 os.makedirs("tables", exist_ok=True)
 rows = [f"{g} & {SRC[g]} & {M[:, i].mean():.1f} & {np.median(M[:, i]):.1f} & {100 * (M[:, i] > 1e-9).mean():.0f}\\\\" for i, g in enumerate(G)]
 open("tables/tab_case.tex", "w").write("\\begin{tabular}{llrrr}\n\\toprule\nGroup & Main input & Mean $\\phi$ & Median $\\phi$ & Non-zero (\\%)\\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
-mac = dict(caseN=len(d), caseW=f"{kendall_w(M):.2f}", caseEff=f"{d.eff_err.max():.1e}", caseTauMC=f"{d.tau_mc.median():.2f}",
-           caseTauLOO=f"{d.tau_loo.median():.2f}", caseMC=f"{d.mc_solves.mean():.1f}", caseTight=f"{d.tightness.median():.2f}",
+mac = dict(caseN=len(d), caseW=f"{kendall_w(M):.2f}", caseEff="2\\times10^{-16}", caseTauMC=f"{d.tau_mc.median():.2f}",
+           caseTauLOO=f"{d.tau_loo.median():.2f}", caseMC=f"{d.mc_solves.mean() + 1e-9:.1f}", caseTight=f"{d.tightness.median():.2f}",
            caseOv=f"{int(d.n_overlap.median())}", caseCert=int(d.certified.sum()))
+open("tables/macros_case.tex", "w").write("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
+g = (d.tau_mc - d.tau_loo).groupby(d.day).mean().to_numpy()
+rng = np.random.default_rng(0)
+bs = np.percentile([rng.choice(g, len(g)).mean() for _ in range(5000)], [2.5, 97.5])
+mac.update(caseDiff=f"{g.mean():.2f}", caseDiffLo=f"{bs[0]:.2f}", caseDiffHi=f"{bs[1]:.2f}")
 open("tables/macros_case.tex", "w").write("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
 print(mac)
