@@ -19,7 +19,7 @@ DAYS = ["2017-10-%02d" % d for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13)]
 V, N, P = 24, 6, 100
 
 
-def build(day, seed, vis, car, dist):
+def build(day, seed, vis, car, dist, uniform=False):
     rng = np.random.default_rng(seed)
     t = pd.to_datetime(vis.Date + " " + vis.Time)
     h0 = pd.Timestamp(day) + pd.Timedelta(hours=WINDOW[0]); h1 = pd.Timestamp(day) + pd.Timedelta(hours=WINDOW[1])
@@ -44,6 +44,8 @@ def build(day, seed, vis, car, dist):
                if starts[i] < starts[j] + dur[j] and starts[j] < starts[i] + dur[i]]
     skill = np.sort(rng.choice([1, 2, 3], size=N, p=[.3, .4, .3])); skill[-1] = 3
     req = rng.choice([1, 2, 3], size=V, p=[.5, .3, .2])
+    if uniform:                                              # control: every carer may serve every visit
+        skill = np.full(N, 3)
     med = np.clip(np.round(rng.normal(6.5, 1.5, P) * 2) / 2, 1, 9)
     iqr = np.clip(np.round(rng.gamma(2.0, 0.6, P) * 2) / 2, 0, 4)
     reg = DelphiParameterMapper(Provenance.SYNTHETIC, "synthetic Likert items, seeded").fill(
@@ -59,23 +61,24 @@ def main():
     vis = pd.read_csv(os.path.join(DATA, "visits.csv")); car = pd.read_csv(os.path.join(DATA, "carers.csv"))
     dist = pd.read_csv(os.path.join(DATA, "distance.csv")).set_index("UserId")
     dist.columns = dist.columns.astype(int)
-    rows = []
-    for k, day in enumerate(DAYS):
-        for rep in range(2):
-            seed = 1000 * k + rep
-            inst = build(day, seed, vis, car, dist)
-            m = AssignmentModel(inst)
-            v = _Value(m); ex = ExactShapleyExplainer().explain(v); tot = v(set(GROUPS))
-            lo = LeaveOneOutExplainer().explain(v)
-            mv = _Value(m); mc = MonteCarloShapleyExplainer(10, seed).explain(mv)
-            e = np.array([ex[g] for g in GROUPS]); a = np.array([mc[g] for g in GROUPS]); b = np.array([lo[g] for g in GROUPS])
-            rows.append(dict(day=day, rep=rep, seed=seed, n_overlap=len(inst.overlap), tightness=float(inst.dur.sum() / inst.cap.sum()),
-                             total=float(tot), eff_err=float(abs(e.sum() - tot) / max(abs(tot), 1e-9)), certified=bool(v.all_certified),
-                             exact_solves=v.n_solves, mc_solves=mv.n_solves, tau_mc=tau(e, a), tau_loo=tau(e, b),
-                             **{f"phi_{g}": float(x) for g, x in zip(GROUPS, e)}))
-            print(day, rep, round(tot, 2), rows[-1]["certified"], flush=True)
-    os.makedirs(OUT, exist_ok=True)
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, "case_study.csv"), index=False)
+    for uniform in (False, True):
+        rows = []
+        for k, day in enumerate(DAYS):
+            for rep in range(2):
+                seed = 1000 * k + rep
+                inst = build(day, seed, vis, car, dist, uniform)
+                m = AssignmentModel(inst)
+                v = _Value(m); ex = ExactShapleyExplainer().explain(v); tot = v(set(GROUPS))
+                lo = LeaveOneOutExplainer().explain(v)
+                mv = _Value(m); mc = MonteCarloShapleyExplainer(10, seed).explain(mv)
+                e = np.array([ex[g] for g in GROUPS]); a_ = np.array([mc[g] for g in GROUPS]); b_ = np.array([lo[g] for g in GROUPS])
+                rows.append(dict(day=day, rep=rep, seed=seed, n_overlap=len(inst.overlap), tightness=float(inst.dur.sum() / inst.cap.sum()),
+                                 total=float(tot), eff_err=float(abs(e.sum() - tot) / max(abs(tot), 1e-9)), certified=bool(v.all_certified),
+                                 exact_solves=v.n_solves, mc_solves=mv.n_solves, tau_mc=tau(e, a_), tau_loo=tau(e, b_),
+                                 **{f"phi_{g}": float(x) for g, x in zip(GROUPS, e)}))
+                print(uniform, day, rep, round(tot, 2), rows[-1]["certified"], flush=True)
+        os.makedirs(OUT, exist_ok=True)
+        pd.DataFrame(rows).to_csv(os.path.join(OUT, "case_study_uniform.csv" if uniform else "case_study.csv"), index=False)
 
 
 if __name__ == "__main__":

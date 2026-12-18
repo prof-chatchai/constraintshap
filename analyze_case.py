@@ -20,4 +20,9 @@ rng = np.random.default_rng(0)
 bs = np.percentile([rng.choice(g, len(g)).mean() for _ in range(5000)], [2.5, 97.5])
 mac.update(caseDiff=f"{g.mean():.2f}", caseDiffLo=f"{bs[0]:.2f}", caseDiffHi=f"{bs[1]:.2f}")
 open("tables/macros_case.tex", "w").write("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
+u = pd.read_csv("results/case_study_uniform.csv")
+mac.update(uSkill=f"{u.phi_SKILL.abs().max():.1f}", uCont=f"{u.phi_CONT.mean():.1f}", uContMed=f"{u.phi_CONT.median():.1f}",
+           uBal=f"{u.phi_BAL.mean():.1f}", uCap=f"{u.phi_CAP.mean():.1f}", uOv=f"{u.phi_OVERLAP.mean():.1f}",
+           uTot=f"{u.total.median():.1f}", bTot=f"{d.total.median():.1f}", uCert=int(u.certified.sum()))
+open("tables/macros_case.tex", "w").write("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
 print(mac)
