@@ -1,0 +1,4 @@
+# Evidence
+- `repro360_v0.2.0_registry.json`: independent re-execution of all 360 v0.2.0 benchmark configurations (AUDIT_C_R8, harness kept outside the code tree): 360/360 zero difference at recorded precision, rechecked 360/360. **Applies to v0.2.0 only; not transferred to v0.3.0.** Peak RAM of child processes was not recorded.
+- Certified branch-and-bound on one instance (dense|10|0): 31/64 coalitions certified (7 exact, 24 bounded), 33 unresolved (AUDIT_C_R7 D08). `rechecked` (float re-check outside the solver) is not a mathematical certificate.
+- `certified_bnb_dense10s0.json`: archived exact branch-and-bound certificates for the same instance (AUDIT_C_R7, 45 s per coalition); input of `audit/certified_intervals/`. `r3_sharp_bound_reference.json`: R3 values used as a reproduction check.

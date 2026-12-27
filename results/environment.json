@@ -1,0 +1,17 @@
+{
+ "python": "3.15.2",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "machine": "AMD64",
+ "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+ "cpu_count": 8,
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0",
+  "shap": "0.54.1",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "coverage": "7.18.0"
+ }
+}

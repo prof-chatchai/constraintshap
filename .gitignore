@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 .coverage
 results_run.log
-tables/
-figures/
 .venv/
+audit/certified_intervals/out/*.svg

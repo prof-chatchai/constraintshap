@@ -1,0 +1,325 @@
+{
+ "RD04_raw": {
+  "CAP": {
+   "box": 40.70865235000098,
+   "mono": 18.194705220193498,
+   "narrow_pct": 55.30506619634374
+  },
+  "SKILL": {
+   "box": 51.25530414450636,
+   "mono": 45.919493660104294,
+   "narrow_pct": 10.410260115438165
+  },
+  "BAL": {
+   "box": 37.814703838860986,
+   "mono": 21.94332807169734,
+   "narrow_pct": 41.971440090595465
+  },
+  "OVERLAP": {
+   "box": 66.45110389719164,
+   "mono": 61.195673032254426,
+   "narrow_pct": 7.9087186769207625
+  },
+  "CONT": {
+   "box": 41.260666096033155,
+   "mono": 32.435954768911984,
+   "narrow_pct": 21.38770931759046
+  },
+  "HEAVY": {
+   "box": 44.31230764550447,
+   "mono": 17.363712760486127,
+   "narrow_pct": 60.81514666445566
+  }
+ },
+ "R7_labels": {
+  "EXACT OPTIMALITY CERTIFIED": 7,
+  "VERIFIED FEASIBLE": 33,
+  "TOLERANCE-BOUNDED OPTIMALITY": 24
+ },
+ "RD03_closure": {
+  "obj_improved": [
+   "CAP",
+   "BAL|CAP|CONT|OVERLAP|SKILL"
+  ],
+  "lb_improved": [
+   "CAP|HEAVY|SKILL",
+   "BAL|OVERLAP|SKILL",
+   "HEAVY|OVERLAP|SKILL",
+   "BAL|HEAVY|OVERLAP",
+   "BAL|CAP|HEAVY|SKILL",
+   "CAP|HEAVY|OVERLAP|SKILL",
+   "CAP|CONT|HEAVY|SKILL",
+   "BAL|CAP|CONT|OVERLAP",
+   "BAL|HEAVY|OVERLAP|SKILL",
+   "BAL|CONT|HEAVY|OVERLAP",
+   "BAL|CAP|CONT|OVERLAP|SKILL",
+   "BAL|CAP|HEAVY|OVERLAP|SKILL",
+   "BAL|CAP|CONT|HEAVY|SKILL",
+   "CAP|CONT|HEAVY|OVERLAP|SKILL",
+   "BAL|CAP|CONT|HEAVY|OVERLAP"
+  ],
+  "categories_before": {
+   "closed": 31,
+   "open": 33
+  },
+  "categories_after": {
+   "closed": 34,
+   "open": 30
+  },
+  "sum_gap_before": 1805.2799431236735,
+  "sum_gap_after": 1560.8224500550384,
+  "widths": {
+   "CAP": {
+    "box": 34.70124310771003,
+    "mono": 18.194705220193494
+   },
+   "SKILL": {
+    "box": 45.91949366010428,
+    "mono": 45.91949366010428
+   },
+   "BAL": {
+    "box": 32.39559891596774,
+    "mono": 21.94332807169732
+   },
+   "OVERLAP": {
+    "box": 61.20535546294795,
+    "mono": 61.19567303225442
+   },
+   "CONT": {
+    "box": 32.43595476891198,
+    "mono": 32.43595476891198
+   },
+   "HEAVY": {
+    "box": 34.50471653624593,
+    "mono": 17.363712760486113
+   }
+  }
+ },
+ "RD05_value_of_refinement": {
+  "n_open": 30,
+  "total_cert_width": 197.0528675136476,
+  "ranked": [
+   {
+    "coalition": "BAL|CONT|SKILL",
+    "gap": 132.82838377682015,
+    "naive_priority": 13.282838377682015,
+    "width_reduction": 77.73015069574527
+   },
+   {
+    "coalition": "CONT|OVERLAP",
+    "gap": 83.23756349480871,
+    "naive_priority": 11.098341799307828,
+    "width_reduction": 73.98449995338589
+   },
+   {
+    "coalition": "BAL|CONT|HEAVY|SKILL",
+    "gap": 132.47598159332165,
+    "naive_priority": 17.663464212442886,
+    "width_reduction": 49.5367702343576
+   },
+   {
+    "coalition": "BAL|CAP|CONT|SKILL",
+    "gap": 128.1616845207161,
+    "naive_priority": 17.088224602762146,
+    "width_reduction": 49.23363951363064
+   },
+   {
+    "coalition": "BAL|CONT|OVERLAP",
+    "gap": 83.3218086627102,
+    "naive_priority": 8.33218086627102,
+    "width_reduction": 42.008441088886784
+   },
+   {
+    "coalition": "CAP|CONT|OVERLAP",
+    "gap": 80.35633658213746,
+    "naive_priority": 8.035633658213746,
+    "width_reduction": 41.490816985762905
+   },
+   {
+    "coalition": "CONT|HEAVY|OVERLAP",
+    "gap": 82.1697196234447,
+    "naive_priority": 8.21697196234447,
+    "width_reduction": 41.465087652497
+   },
+   {
+    "coalition": "OVERLAP",
+    "gap": 43.68419540144431,
+    "naive_priority": 14.561398467148104,
+    "width_reduction": 38.861538801959966
+   },
+   {
+    "coalition": "BAL|CAP|CONT|HEAVY|SKILL",
+    "gap": 128.1616845207161,
+    "naive_priority": 42.72056150690537,
+    "width_reduction": 34.18835047515607
+   },
+   {
+    "coalition": "BAL|CONT|HEAVY|OVERLAP",
+    "gap": 83.08878407028831,
+    "naive_priority": 11.078504542705108,
+    "width_reduction": 27.01909185714556
+   },
+   {
+    "coalition": "BAL|CAP|CONT|OVERLAP",
+    "gap": 80.90266068653708,
+    "naive_priority": 10.78702142487161,
+    "width_reduction": 26.981680776480363
+   },
+   {
+    "coalition": "CAP|CONT|HEAVY|OVERLAP",
+    "gap": 80.171843836231,
+    "naive_priority": 10.689579178164134,
+    "width_reduction": 26.74180879743061
+   },
+   {
+    "coalition": "BAL|CAP|CONT|HEAVY|OVERLAP",
+    "gap": 80.71816794063062,
+    "naive_priority": 26.90605598021021,
+    "width_reduction": 18.87235620060015
+   },
+   {
+    "coalition": "CAP|OVERLAP",
+    "gap": 42.6578112503029,
+    "naive_priority": 5.687708166707053,
+    "width_reduction": 13.54540215228634
+   },
+   {
+    "coalition": "BAL|OVERLAP",
+    "gap": 41.889820919832275,
+    "naive_priority": 5.585309455977637,
+    "width_reduction": 13.19138145793882
+   },
+   {
+    "coalition": "HEAVY|OVERLAP",
+    "gap": 41.72335325136228,
+    "naive_priority": 5.563113766848304,
+    "width_reduction": 13.17495422852973
+   },
+   {
+    "coalition": "CAP|HEAVY|OVERLAP",
+    "gap": 42.48548713821087,
+    "naive_priority": 4.248548713821087,
+    "width_reduction": 6.398957740727639
+   },
+   {
+    "coalition": "BAL|CAP|OVERLAP",
+    "gap": 42.482194076642244,
+    "naive_priority": 4.248219407664225,
+    "width_reduction": 6.398738203289731
+   },
+   {
+    "coalition": "BAL|HEAVY|OVERLAP",
+    "gap": 41.72335325136228,
+    "naive_priority": 4.1723353251362285,
+    "width_reduction": 6.2349424471824575
+   },
+   {
+    "coalition": "BAL|CAP|HEAVY|OVERLAP",
+    "gap": 42.410967060144884,
+    "naive_priority": 5.654795608019318,
+    "width_reduction": 3.5504195932628275
+   },
+   {
+    "coalition": "CAP|SKILL",
+    "gap": 8.748231207141515,
+    "naive_priority": 1.1664308276188686,
+    "width_reduction": 2.946647342209873
+   },
+   {
+    "coalition": "CAP|CONT|SKILL",
+    "gap": 7.572480981130468,
+    "naive_priority": 0.7572480981130468,
+    "width_reduction": 1.640704212578268
+   },
+   {
+    "coalition": "CAP|HEAVY|SKILL",
+    "gap": 8.748231207141515,
+    "naive_priority": 0.8748231207141515,
+    "width_reduction": 1.3023995839868172
+   },
+   {
+    "coalition": "BAL|CAP|SKILL",
+    "gap": 5.733803167250244,
+    "naive_priority": 0.5733803167250244,
+    "width_reduction": 1.0511972473292113
+   },
+   {
+    "coalition": "CAP|CONT|HEAVY|SKILL",
+    "gap": 7.572480981130468,
+    "naive_priority": 1.0096641308173957,
+    "width_reduction": 0.8834561144652213
+   },
+   {
+    "coalition": "BAL|CAP|HEAVY|SKILL",
+    "gap": 5.733803167250244,
+    "naive_priority": 0.7645070889666992,
+    "width_reduction": 0.5733803167250244
+   },
+   {
+    "coalition": "BAL|CAP|CONT|OVERLAP|SKILL",
+    "gap": 0.6741880619088332,
+    "naive_priority": 0.22472935396961105,
+    "width_reduction": 0.21504692327607786
+   },
+   {
+    "coalition": "BAL|OVERLAP|SKILL",
+    "gap": 0.6731631916450738,
+    "naive_priority": 0.06731631916450738,
+    "width_reduction": 0.14585202485643264
+   },
+   {
+    "coalition": "BAL|HEAVY|OVERLAP|SKILL",
+    "gap": 0.6731631916450738,
+    "naive_priority": 0.08975509221934316,
+    "width_reduction": 0.07853570569192528
+   },
+   {
+    "coalition": "CAP",
+    "gap": 0.04110324112886987,
+    "naive_priority": 0.013701080376289957,
+    "width_reduction": 0.013701080376289957
+   }
+  ],
+  "spearman_lp_vs_naive": 0.9056729699666296,
+  "top5_joint_reduction_lp_rank": 152.46199447635007,
+  "top5_joint_reduction_naive_rank": 122.42306570207828,
+  "top5_overlap_with_naive": 2
+ },
+ "RD04b_supermodularity": {
+  "certified_violations": 36,
+  "certified_holds": 80,
+  "undecided": 124,
+  "examples": [
+   {
+    "S": "CONT|SKILL",
+    "i": "CAP",
+    "j": "OVERLAP",
+    "violation_lb": 351.6862204414619
+   },
+   {
+    "S": "CONT|SKILL",
+    "i": "BAL",
+    "j": "OVERLAP",
+    "violation_lb": 318.0765240923137
+   },
+   {
+    "S": "CONT|HEAVY|SKILL",
+    "i": "CAP",
+    "j": "OVERLAP",
+    "violation_lb": 261.2593363845449
+   },
+   {
+    "S": "CONT|HEAVY|SKILL",
+    "i": "BAL",
+    "j": "OVERLAP",
+    "violation_lb": 228.00204221889524
+   },
+   {
+    "S": "CONT|SKILL",
+    "i": "CAP",
+    "j": "BAL",
+    "violation_lb": 220.7666899262918
+   }
+  ]
+ }
+}

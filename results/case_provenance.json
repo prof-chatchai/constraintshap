@@ -1,0 +1,13 @@
+{
+ "dur": "MEASURED",
+ "overlap": "MEASURED",
+ "pairs": "MEASURED",
+ "cap": "MEASURED",
+ "travel": "MEASURED+SYNTHETIC",
+ "req": "SYNTHETIC",
+ "skill": "SYNTHETIC",
+ "hits": "SYNTHETIC",
+ "max_visits": "RULE",
+ "heavy": "RULE",
+ "weights": "SYNTHETIC"
+}

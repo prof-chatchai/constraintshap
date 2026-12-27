@@ -1,0 +1,50 @@
+{
+ "bounds": {
+  "CAP": {
+   "A_sum_w_gT": 20.75175277516158,
+   "B_sum_w_gTi": 19.956899574839266,
+   "sharp_halfwidth_max": 20.75175277516158,
+   "interval_width_A_plus_B": 40.70865235000085,
+   "B1_sum_w_max": 23.017601751796576
+  },
+  "SKILL": {
+   "A_sum_w_gT": 34.58526317804941,
+   "B_sum_w_gTi": 16.67004096645683,
+   "sharp_halfwidth_max": 34.58526317804941,
+   "interval_width_A_plus_B": 51.25530414450624,
+   "B1_sum_w_max": 47.02003024005684
+  },
+  "BAL": {
+   "A_sum_w_gT": 12.493579290282092,
+   "B_sum_w_gTi": 25.321124548578766,
+   "sharp_halfwidth_max": 25.321124548578766,
+   "interval_width_A_plus_B": 37.81470383886086,
+   "B1_sum_w_max": 25.492821428558507
+  },
+  "OVERLAP": {
+   "A_sum_w_gT": 33.600984026450206,
+   "B_sum_w_gTi": 32.850119870741295,
+   "sharp_halfwidth_max": 33.600984026450206,
+   "interval_width_A_plus_B": 66.4511038971915,
+   "B1_sum_w_max": 64.77566055194414
+  },
+  "CONT": {
+   "A_sum_w_gT": 15.135514835774083,
+   "B_sum_w_gTi": 26.12515126025896,
+   "sharp_halfwidth_max": 26.12515126025896,
+   "interval_width_A_plus_B": 41.26066609603304,
+   "B1_sum_w_max": 33.48957310831418
+  },
+  "HEAVY": {
+   "A_sum_w_gT": 24.334274880331023,
+   "B_sum_w_gTi": 19.978032765173307,
+   "sharp_halfwidth_max": 24.334274880331023,
+   "interval_width_A_plus_B": 44.312307645504326,
+   "B1_sum_w_max": 26.163325209284142
+  }
+ },
+ "falsification": {
+  "trials": 4000,
+  "violations": 0
+ }
+}

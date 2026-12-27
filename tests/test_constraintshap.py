@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np, pytest
@@ -91,8 +92,100 @@ def test_range_sensitivity_zero_width_matches_nominal():
     assert -1.0 <= out["tau_min"] <= 1.0 and out["rel_cost_change_max"] >= 0.0 and out["width_mean"] >= 0.0
 
 
+def test_independent_feasibility_check_rejects_violations():
+    inst = InstanceGenerator("dense").generate(1, 10)
+    m = AssignmentModel(inst)
+    f, ok = m.solve(frozenset(GROUPS))
+    assert ok and m.last["feasible"] and m.last["obj_ok"]
+    x = np.zeros(m.nvar); x[: m.nx: inst.n_staff] = 1        # every visit to staff 0
+    assert not m.check(x, frozenset(GROUPS))                  # violates CAP/BAL/OVERLAP
+    assert m.check(np.concatenate([np.zeros(m.nx), np.ones(inst.n_visits)]), frozenset(GROUPS))
+
+
+def test_penalty_split_and_mc_replay():
+    from constraintshap.explain import shapley_from, mc_replay
+    m = AssignmentModel(InstanceGenerator("mixed").generate(2, 10), penalty=80.0)
+    v = _Value(m)
+    pen = shapley_from(v.penalty_part)
+    assert all(abs(p / 80.0 - round(p / 80.0 * 720) / 720) < 1e-9 for p in pen.values())   # multiples of M/6!
+    tab = v.table()
+    assert len(tab) == 64 and tab[0] == 0.0
+    est, used = mc_replay(tab, 2000, np.random.default_rng(0))
+    ex = ExactShapleyExplainer().explain(v)
+    assert abs(est.sum() - tab[63]) < 1e-6 and np.abs(est - [ex[g] for g in GROUPS]).max() < 0.1 * abs(tab[63]) + 1e-6
+    assert used <= 64
+
+
+def test_tau_ignores_roundoff_and_cluster_bootstrap():
+    from constraintshap.stats import cluster_bootstrap_ci
+    assert tau([1.0, 2.0, 1e-12], [1.0, 2.0, -1e-12]) == pytest.approx(1.0)
+    m, lo, hi = cluster_bootstrap_ci(np.arange(12.0), np.repeat(np.arange(4), 3), n_boot=200)
+    assert lo <= m <= hi
+
+
+def test_provenance_summary_covers_all_inputs():
+    from constraintshap.instance import INPUT_FIELDS
+    s = InstanceGenerator("mixed").generate(0, 10).provenance_summary()
+    assert set(INPUT_FIELDS) <= set(s) and s["weights"] == "SYNTHETIC" and s["max_visits"] == "RULE"
+
+
+def test_range_sensitivity_widen():
+    a = range_sensitivity("dense", 10, 1, n_draws=1, widen=1.0)
+    b = range_sensitivity("dense", 10, 1, n_draws=1, widen=4.0)
+    assert b["width_mean"] >= a["width_mean"] and 0 <= b["top_same"] <= 1
+
+
 def test_model_accepts_weight_override():
     inst = InstanceGenerator("dense").generate(2, 10)
     f_a, _ = AssignmentModel(inst).solve(frozenset())
     f_b, _ = AssignmentModel(inst, np.zeros(10)).solve(frozenset())
     assert f_b <= f_a + 1e-9
+
+
+# --- v0.3: user-defined constraint groups -------------------------------------------------------
+from scipy.sparse import lil_matrix
+from constraintshap.explain import shapley_from
+
+
+def _max_visits_group(model, k):
+    """Each staff member serves at most k visits (a user-defined group)."""
+    i = model.inst
+    A = lil_matrix((i.n_staff, model.nvar))
+    for n in range(i.n_staff):
+        for v in range(i.n_visits):
+            A[n, v * i.n_staff + n] = 1
+    return A, np.full(i.n_staff, -np.inf), np.full(i.n_staff, float(k))
+
+
+def test_add_group_becomes_a_player():
+    inst = InstanceGenerator("mixed", 12, 4).generate(0, 10)
+    m = AssignmentModel(inst)
+    m.add_group("MAX3", *_max_visits_group(m, 3))
+    assert m.groups == GROUPS + ("MAX3",)
+    v = _Value(m)
+    phi = ExactShapleyExplainer().explain(v)
+    assert set(phi) == set(m.groups)
+    assert abs(sum(phi.values()) - v(set(m.groups))) <= 1e-6 * max(1.0, abs(v(set(m.groups))))
+    assert v.all_certified and v.n_solves == 2 ** len(m.groups)
+    loo = LeaveOneOutExplainer().explain(v)
+    assert set(loo) == set(m.groups)
+
+
+def test_add_group_validation():
+    inst = InstanceGenerator("mixed", 12, 4).generate(0, 10)
+    m = AssignmentModel(inst)
+    A, lb, ub = _max_visits_group(m, 3)
+    with pytest.raises(ValueError):
+        m.add_group("CAP", A, lb, ub)
+    with pytest.raises(ValueError):
+        m.add_group("BAD", A[:, :-1], lb, ub)
+    with pytest.raises(ValueError):
+        m.add_group("BAD", A, ub, lb)
+
+
+def test_default_groups_unchanged():
+    inst = InstanceGenerator("mixed", 12, 4).generate(0, 10)
+    m = AssignmentModel(inst)
+    assert m.groups == GROUPS
+    v = _Value(m)
+    assert ExactShapleyExplainer().explain(v) == shapley_from(v, GROUPS)

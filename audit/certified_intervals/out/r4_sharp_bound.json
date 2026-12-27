@@ -1,0 +1,80 @@
+{
+ "groups": {
+  "CAP": {
+   "A": 20.75175277516165,
+   "B": 19.956899574839333,
+   "sharp": 20.75175277516165,
+   "width": 40.70865235000098,
+   "B1": 23.01760175179665,
+   "B1_strictly_larger": true,
+   "attained_lo": true,
+   "attained_hi": true,
+   "matches_R3": true
+  },
+  "SKILL": {
+   "A": 34.58526317804946,
+   "B": 16.670040966456906,
+   "sharp": 34.58526317804946,
+   "width": 51.25530414450636,
+   "B1": 47.020030240056904,
+   "B1_strictly_larger": true,
+   "attained_lo": true,
+   "attained_hi": true,
+   "matches_R3": true
+  },
+  "BAL": {
+   "A": 12.493579290282149,
+   "B": 25.321124548578833,
+   "sharp": 25.321124548578833,
+   "width": 37.814703838860986,
+   "B1": 25.492821428558578,
+   "B1_strictly_larger": true,
+   "attained_lo": true,
+   "attained_hi": true,
+   "matches_R3": true
+  },
+  "OVERLAP": {
+   "A": 33.60098402645026,
+   "B": 32.85011987074138,
+   "sharp": 33.60098402645026,
+   "width": 66.45110389719164,
+   "B1": 64.77566055194423,
+   "B1_strictly_larger": true,
+   "attained_lo": true,
+   "attained_hi": true,
+   "matches_R3": true
+  },
+  "CONT": {
+   "A": 15.135514835774117,
+   "B": 26.125151260259038,
+   "sharp": 26.125151260259038,
+   "width": 41.260666096033155,
+   "B1": 33.48957310831425,
+   "B1_strictly_larger": true,
+   "attained_lo": true,
+   "attained_hi": true,
+   "matches_R3": true
+  },
+  "HEAVY": {
+   "A": 24.334274880331098,
+   "B": 19.97803276517337,
+   "sharp": 24.334274880331098,
+   "width": 44.31230764550447,
+   "B1": 26.163325209284224,
+   "B1_strictly_larger": true,
+   "attained_lo": true,
+   "attained_hi": true,
+   "matches_R3": true
+  }
+ },
+ "trials": 4000,
+ "violations": 0,
+ "attained_lo": 6,
+ "attained_hi": 6,
+ "seed": 20261227,
+ "assumptions": [
+  "obj_S from a verified feasible point (e_S >= 0)",
+  "lb_S a certified lower bound (e_S <= g_S)",
+  "no further information linking coalitions (box only)"
+ ]
+}

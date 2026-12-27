@@ -1,0 +1,40 @@
+{
+ "archive": {
+  "EXACT OPTIMALITY CERTIFIED": {
+   "n": 7,
+   "median_nodes": 827,
+   "median_seconds": 5.52,
+   "nodes_per_sec_median": 104.51127819548871
+  },
+  "TOLERANCE-BOUNDED OPTIMALITY": {
+   "n": 24,
+   "median_nodes": 244.0,
+   "median_seconds": 3.355,
+   "nodes_per_sec_median": 96.77945009012629
+  },
+  "VERIFIED FEASIBLE": {
+   "n": 33,
+   "median_nodes": 4739,
+   "median_seconds": 45.02,
+   "nodes_per_sec_median": 105.26432696579297,
+   "median_open": 2067,
+   "median_rel_gap": 0.24519210331060046
+  }
+ },
+ "root_benchmark": {
+  "coalition": "BAL|CONT|SKILL",
+  "n_vars": 168,
+  "n_rows": 198,
+  "nnz": 768,
+  "nonzero_multipliers": 93,
+  "t_lp_s": 0.0067302300000392275,
+  "t_bound_fraction_s": 0.005169800000021496,
+  "t_bound_dyadic_s": 0.0029512400000385242,
+  "speedup_dyadic": 1.7517382523800205,
+  "bounds_identical": true,
+  "root_bound": 516.4653172116576,
+  "incumbent": 652.1526982716239,
+  "root_rel_gap": 0.20806075236608465,
+  "lp_float_value": 516.4653172116577
+ }
+}

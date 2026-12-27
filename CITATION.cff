@@ -1,22 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "ConstraintShap: an object-oriented workflow for explainable optimisation and biostatistics in health-workforce research"
-version: 0.1.0
+title: "constraintshap"
+version: 0.3.1
 license: MIT
+repository-code: "https://github.com/prof-chatchai/constraintshap"
+# AUTHORS: OWNER DECISION PENDING (manuscript lists 3 authors, GitHub CITATION.cff v0.1.0 lists 5). Fill before release.
 authors:
-  - family-names: Tritham
-    given-names: Chatchai
-    orcid: "https://orcid.org/0000-0001-7899-228X"
-  - family-names: Tritham
-    given-names: Chattabhorn
-    orcid: "https://orcid.org/0009-0003-2408-7374"
-  - family-names: Akkapin
-    given-names: Supaphorn
-    orcid: "https://orcid.org/0009-0005-0114-8220"
-  - family-names: Chandharakool
-    given-names: Somprattana
-    orcid: "https://orcid.org/0009-0007-7243-0500"
-  - family-names: Soontornpipit
-    given-names: Pichitpong
-    orcid: "https://orcid.org/0000-0002-3281-0134"
-# doi: pending (Zenodo archive not yet created)
+  - name: "AUTHORS PENDING OWNER CONFIRMATION"
+# doi: pending (no Zenodo archive)
