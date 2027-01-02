@@ -1,8 +1,35 @@
 {
- "title": "constraintshap",
+ "title": "constraintshap: provenance-labelled and re-checked constraint attribution for health-workforce assignment models",
  "version": "0.3.1",
  "license": "MIT",
  "upload_type": "software",
- "creators": "PENDING OWNER CONFIRMATION",
- "description": "LOCAL DRAFT ONLY - not uploaded"
+ "creators": [
+  {
+   "name": "Tritham, Chatchai",
+   "affiliation": "International College, Rajamangala University of Technology Krungthep, Bangkok, Thailand"
+  },
+  {
+   "name": "Tritham, Chattabhorn",
+   "affiliation": "International College, Rajamangala University of Technology Krungthep, Bangkok, Thailand"
+  },
+  {
+   "name": "Soontornpipit, Pichitpong",
+   "affiliation": "Department of Biostatistics, Faculty of Public Health, Mahidol University, Bangkok, Thailand"
+  }
+ ],
+ "description": "constraintshap attributes the optimal cost of a workforce-assignment mixed-integer linear program to its constraint groups with exact or Monte Carlo Shapley values (HiGHS via SciPy). Version 0.3.1: src layout, fail-closed add_group input handling, optional deterministic tie-break for the penalty/service split.",
+ "keywords": [
+  "Shapley value",
+  "mixed-integer linear programming",
+  "explainable optimization",
+  "workforce assignment",
+  "HiGHS"
+ ],
+ "related_identifiers": [
+  {
+   "relation": "isSupplementTo",
+   "identifier": "https://github.com/prof-chatchai/constraintshap/tree/v0.3.1",
+   "scheme": "url"
+  }
+ ]
 }

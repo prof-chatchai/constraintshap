@@ -13,6 +13,33 @@
   "pandas",
   "matplotlib"
  ],
- "author": "PENDING OWNER CONFIRMATION",
- "identifier": "PENDING (no DOI)"
+ "author": [
+  {
+   "@type": "Person",
+   "givenName": "Chatchai",
+   "familyName": "Tritham",
+   "affiliation": {
+    "@type": "Organization",
+    "name": "International College, Rajamangala University of Technology Krungthep, Bangkok, Thailand"
+   }
+  },
+  {
+   "@type": "Person",
+   "givenName": "Chattabhorn",
+   "familyName": "Tritham",
+   "affiliation": {
+    "@type": "Organization",
+    "name": "International College, Rajamangala University of Technology Krungthep, Bangkok, Thailand"
+   }
+  },
+  {
+   "@type": "Person",
+   "givenName": "Pichitpong",
+   "familyName": "Soontornpipit",
+   "affiliation": {
+    "@type": "Organization",
+    "name": "Department of Biostatistics, Faculty of Public Health, Mahidol University, Bangkok, Thailand"
+   }
+  }
+ ]
 }

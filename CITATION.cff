@@ -4,7 +4,14 @@ title: "constraintshap"
 version: 0.3.1
 license: MIT
 repository-code: "https://github.com/prof-chatchai/constraintshap"
-# AUTHORS: OWNER DECISION PENDING (manuscript lists 3 authors, GitHub CITATION.cff v0.1.0 lists 5). Fill before release.
 authors:
-  - name: "AUTHORS PENDING OWNER CONFIRMATION"
-# doi: pending (no Zenodo archive)
+  - family-names: "Tritham"
+    given-names: "Chatchai"
+    affiliation: "International College, Rajamangala University of Technology Krungthep, Bangkok, Thailand"
+  - family-names: "Tritham"
+    given-names: "Chattabhorn"
+    affiliation: "International College, Rajamangala University of Technology Krungthep, Bangkok, Thailand"
+  - family-names: "Soontornpipit"
+    given-names: "Pichitpong"
+    affiliation: "Department of Biostatistics, Faculty of Public Health, Mahidol University, Bangkok, Thailand"
+# doi: added after the Zenodo archive of v0.3.1 is minted
